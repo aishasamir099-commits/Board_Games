@@ -17,7 +17,7 @@ class NumericalBoard : public bgf::Board<int>{
     bool is_win(const bgf::Player<int>& playerTurn) const override;
     bool is_draw(const bgf::Player<int>& playerTurn) const override;
 
-    vector<bgf::Move<int>> get_valid_moves(int symbol) const override;
+    vector<bgf::Move<int>> get_valid_moves(int playerNum) const override;
     unique_ptr<bgf::Board<int>> clone() const override;
 };
 class NumericalConsoleUI:public bgf::ConsoleUI<int>{
