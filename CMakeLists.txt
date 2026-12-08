@@ -3,9 +3,12 @@ project(BoardGames)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(BoardGames main.cpp
+add_executable(BoardGames
+        main.cpp
         XO_Game.cpp
         XO_Game.h
-        BoardGame_Framework.cpp
+        Memory_XO_Game.cpp
+        Memory_XO_Game.h
         BoardGame_Framework.h
-        XO_Windows.cpp)
+        Numerical_Game9.cpp
+        Numerical_Game9.h)
