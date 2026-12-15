@@ -20,61 +20,61 @@ FourByFourBoard::FourByFourBoard():bgf::Board<char>(4,4,BLANK){
 }
 
 bool FourByFourBoard::update_board(const bgf:: Move<char>& chosenMove){
-    int rows= chosenMove.get_x();
-    int columns= chosenMove.get_y();
+    int row= chosenMove.get_x();
+    int column= chosenMove.get_y();
     char symb= chosenMove.get_symbol();
 
     if(!chosenMove.has_origin()){
         return false;
     }
-    int from_rows= chosenMove.get_from_x().value();
-    int from_columns= chosenMove.get_from_y().value();
+    int from_row= chosenMove.get_from_x().value();
+    int from_column= chosenMove.get_from_y().value();
 
-    if(rows<0 || rows>=4 || columns<0 || columns>=4|| from_rows<0 
-        || from_rows>=4 || from_columns<0 || from_columns>=4){
+    if(row<0 || row>=4 || column<0 || column>=4|| from_row<0 
+        || from_row>=4 || from_column<0 || from_column>=4){
         return false;
     }
-    if(board[from_rows][from_columns]!=symb || board[rows][columns]!=BLANK){
+    if(board[from_row][from_column]!=symb || board[row][column]!=BLANK){
         return false;
     }
 
     // check horiz move and vert move
-    bool horiz= (rows==from_rows && (columns==from_columns+1 || columns==from_columns-1));
-    bool vert= (columns==from_columns && (rows==from_rows+1 || rows==from_rows-1));
+    bool horiz= (row==from_row && (column==from_column+1 || column==from_column-1));
+    bool vert= (column==from_column && (row==from_row+1 || row==from_row-1));
     if(!horiz && !vert){
         return false;
     }
 
     // move token to the new chosen move + empty old cell
-    board[rows][columns]= symb;
-    board[from_rows][from_columns]= BLANK;
+    board[row][column]= symb;
+    board[from_row][from_column]= BLANK;
 
     ++n_moves;
     return true;
 }
 
 bool FourByFourBoard::undo_move(const bgf::Move<char>& chosenMove){
-    int rows = chosenMove.get_x();
-    int columns = chosenMove.get_y();
+    int row = chosenMove.get_x();
+    int column = chosenMove.get_y();
     char symb = chosenMove.get_symbol();
 
     if(!chosenMove.has_origin()){
         return false;
     }
-    int from_rows= chosenMove.get_from_x().value();
-    int from_columns= chosenMove.get_from_y().value();
+    int from_row= chosenMove.get_from_x().value();
+    int from_column= chosenMove.get_from_y().value();
     
-    if(rows<0 || rows>=4 || columns<0 || columns>=4|| from_rows<0 
-        || from_rows>=4 || from_columns<0 || from_columns>=4){
+    if(row<0 || row>=4 || column<0 || column>=4|| from_row<0 
+        || from_row>=4 || from_column<0 || from_column>=4){
         return false;
     }
 
-    if (board[rows][columns]!=symb || board[from_rows][from_columns]!=BLANK){
+    if (board[row][column]!=symb || board[from_row][from_column]!=BLANK){
         return false;
     }
 
-    board[from_rows][from_columns]=symb;
-    board[rows][columns]=BLANK;
+    board[from_row][from_column]=symb;
+    board[row][column]=BLANK;
     --n_moves;
     return true;
 
