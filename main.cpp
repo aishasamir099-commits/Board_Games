@@ -4,6 +4,8 @@
 #include "Numerical_Game9.h"
 #include "FourByFour_Game7.h"
 #include "Pyramid_Game8.h"
+#include "Misere_Game.h"
+#include "6Diamond_Game.h"
 #include <iostream>
 
 void play_xo() {
@@ -50,16 +52,34 @@ void play_pyramid(){
     game.run();
 }
 
+void play_Misere() {
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_Diamond() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
                 << "   FCAI Board Games Menu\n"
                 << "==============================\n"
-                << "1. Classic X-O (3x3)\n"
-                << "2. Numerical Tic-Tac-Toe \n"
-                << "3. Memory X-O (3x3)\n"
+                <<"1. Classic X-O (3x3)\n"
+                <<"2. Numerical Tic-Tac-Toe \n"
+                <<"3. Memory X-O (3x3)\n"
                 <<"4. 4x4 Tic-Tac-Toe\n"
                 <<"5. Pyramid Tic-Tac-Toe\n"
+                <<"6. Misere Tic-Tac-Toe\n"
+                <<"7. Diamond Tic-Tac-Toe\n"
                 << "0. Exit\n"
                 << "Choose a game: ";
 
@@ -87,6 +107,10 @@ int main() {
                 break;
             case 5:
                 play_pyramid();
+                break;
+            case 6: play_Misere();
+                break;
+            case 7: play_Diamond(); 
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
