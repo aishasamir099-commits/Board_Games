@@ -59,10 +59,6 @@ bool NumericalBoard::is_draw(const bgf::Player<int>& playerTurn) const {
     return n_moves == 9 && !is_win(playerTurn);
 }
 
-unique_ptr<bgf::Board<int>> NumericalBoard::clone() const {
-    return make_unique<NumericalBoard>(*this);
-}
-
 vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int playerNum) const {
     vector<bgf::Move<int>>moves;
     moves.reserve(9 - n_moves); // prepares memory for possible moves
