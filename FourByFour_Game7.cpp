@@ -80,8 +80,8 @@ bool FourByFourBoard::undo_move(const bgf::Move<char>& chosenMove){
 
 }
 
-bool FourByFourBoard::is_win(const bgf::Player<char>& player) const{
-    char symb=player.get_symbol();
+bool FourByFourBoard::is_win(const bgf::Player<char>& playerTurn) const{
+    char symb=playerTurn.get_symbol();
 
     for (int i=0; i<4;i++){
        // horiz
@@ -104,9 +104,16 @@ bool FourByFourBoard::is_win(const bgf::Player<char>& player) const{
     return false;
 }
 
-bool FourByFourBoard::is_draw(const bgf::Player<char>& player) const{
-    return n_moves>=100;
-
+bool FourByFourBoard::is_draw(const bgf::Player<char>& playerTurn) const{
+   char opp_symbol;
+    if(playerTurn.get_symbol()=='X'){
+        opp_symbol='O';
+    }
+    else{
+        opp_symbol='X';
+    }
+    vector<bgf::Move<char>> valid_moves= get_valid_moves(opp_symbol);
+    return valid_moves.empty();
 }
 
 unique_ptr<bgf::Board<char>> FourByFourBoard::clone() const{
@@ -163,7 +170,12 @@ int FourByFourAI::minimax(bgf::Board<char>& sim_board, int depth, bool is_maximi
     if (sim_board.is_win(oppPlayer)){
         return depth - 10;
     } 
-    if(depth>=6){
+
+    if (sim_board.is_draw(aiPlayer) || sim_board.is_draw(oppPlayer)){
+        return 0;
+    }
+
+    if(depth>=5){
         return 0;
     }
 
@@ -219,7 +231,7 @@ optional<bgf::Move<char>>FourByFourAI::choose_move(){
             copy_board->update_board(chosenMove);
             int score= minimax(*copy_board, 0, false);
             copy_board->undo_move(chosenMove);
-            if(score>bestScore || (score==bestScore && rand()%2==0)){
+            if(score>=bestScore){
                 bestScore=score;
                 bestMove=chosenMove;
             }
