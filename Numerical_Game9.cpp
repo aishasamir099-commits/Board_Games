@@ -36,22 +36,8 @@ bool NumericalBoard::update_board(const bgf::Move<int>& chosenMove) {
             }
         }
     }
-
     board[rows][columns] = num;
     ++n_moves;
-    return true;
-}
-
-bool NumericalBoard::undo_move(const bgf::Move<int>& chosenMove) {
-    int rows = chosenMove.get_x();
-    int columns = chosenMove.get_y();
-    int num= chosenMove.get_symbol();
-
-    if (!in_bounds(rows, columns) || board[rows][columns] !=num) {
-        return false;
-    }
-    board[rows][columns]=0;
-    --n_moves;
     return true;
 }
 
@@ -71,10 +57,6 @@ bool NumericalBoard::is_win(const bgf::Player<int>& playerTurn) const {
 }
 bool NumericalBoard::is_draw(const bgf::Player<int>& playerTurn) const {
     return n_moves == 9 && !is_win(playerTurn);
-}
-
-unique_ptr<bgf::Board<int>> NumericalBoard::clone() const {
-    return make_unique<NumericalBoard>(*this);
 }
 
 vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int playerNum) const {
@@ -171,7 +153,7 @@ array<shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players() {
 
     optional<bgf::Move<int>> NumericalConsoleUI::get_human_move(const bgf::Player<int>& playerTurn){
         int playerNum= playerTurn.get_symbol();
-        int rows, columns, num;
+        int rows,columns,num;
         cout<<playerTurn.get_name()<< "'s turn"<<endl;
         if(playerNum==1){
             cout<<" Player 1 (Odd) enter row, column and an odd number from 1 to 9: ";
@@ -182,19 +164,18 @@ array<shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players() {
             cin>>rows>>columns>>num;
         }
         while(rows<0 || rows>2 || columns<0 || columns>2){
-            cout<<"Invalid move!! Please enter row and column between 0 and 2: ";
+            cout<<"Invalid move!! Please enter row and column only (between 0 and 2), separated by space: ";
             cin>>rows>>columns;
         }
 
         while(playerNum==1 && (num<1 || num>9 || num%2==0)){
-            cout<<" Player 1 must enter an odd number from 1 to 9: ";
+            cout<<"Player 1 must enter an odd number from 1 to 9, please enter an odd number only: ";
             cin>>num;
         }
 
         while(playerNum==2 && (num<2 || num>8 || num%2!=0)){
-            cout<<" Player 2 must enter an even number from 2 to 8: ";
+            cout<<" Player 2 must enter an even number from 2 to 8, please enter an even number only: ";
             cin>>num;
         }
-        
         return bgf::Move<int>(rows, columns, num);
     }

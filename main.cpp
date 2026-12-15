@@ -2,6 +2,8 @@
 #include "XO_Game.h"
 #include "Memory_XO_Game.h"
 #include "Numerical_Game9.h"
+#include "FourByFour_Game7.h"
+#include "Pyramid_Game8.h"
 #include <iostream>
 
 void play_xo() {
@@ -30,6 +32,23 @@ void play_memory_xo() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_four_by_four(){
+    auto ui = std::make_shared<FourByFourConsoleUI>();
+    auto board = std::make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_pyramid(){
+    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -39,6 +58,8 @@ int main() {
                 << "1. Classic X-O (3x3)\n"
                 << "2. Numerical Tic-Tac-Toe \n"
                 << "3. Memory X-O (3x3)\n"
+                <<"4. 4x4 Tic-Tac-Toe\n"
+                <<"5. Pyramid Tic-Tac-Toe\n"
                 << "0. Exit\n"
                 << "Choose a game: ";
 
@@ -60,6 +81,12 @@ int main() {
                 break;
             case 3:
                 play_memory_xo();
+                break;
+            case 4:
+                play_four_by_four();
+                break;
+            case 5:
+                play_pyramid();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
