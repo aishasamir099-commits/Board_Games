@@ -13,10 +13,10 @@ add_executable(BoardGames
         BoardGame_Framework.h
         Numerical_Game9.cpp
         Numerical_Game9.h
-	SUS_Game.h
-	SUS_Game.cpp 
-	Four_IAR.h
-	Four_IAR.cpp
+        SUS_Game.h
+        SUS_Game.cpp
+        Four_IAR.h
+        Four_IAR.cpp
         FourByFour_Game7.cpp
         FourByFour_Game7.h
         Pyramid_Game8.cpp
@@ -27,5 +27,10 @@ add_executable(BoardGames
         6Diamond_Game.h
         Infinity_Game11.cpp
         Infinity_Game11.h
-       
-)
+        Numerical_Game9.h
+        FiveByFiveXO_Game3.cpp
+        FiveByFiveXO_Game3.h
+        WordMatching_Game4.cpp
+        WordMatching_Game4.h)
+
+configure_file(${CMAKE_SOURCE_DIR}/dic.txt ${CMAKE_BINARY_DIR}/dic.txt COPYONLY)

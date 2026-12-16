@@ -10,7 +10,8 @@
 #include "Four_IAR.h"
 #include "Infinity_Game11.h"
 #include <iostream>
-
+#include "FiveByFiveXO_Game3.h"
+#include "WordMatching_Game4.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -38,7 +39,8 @@ void play_memory_xo() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
-void play_four_by_four(){
+
+void play_four_by_four() {
     auto ui = std::make_shared<FourByFourConsoleUI>();
     auto board = std::make_shared<FourByFourBoard>();
     auto players = ui->setup_players();
@@ -47,7 +49,7 @@ void play_four_by_four(){
     game.run();
 }
 
-void play_pyramid(){
+void play_pyramid() {
     auto ui = std::make_shared<PyramidConsoleUI>();
     auto board = std::make_shared<PyramidBoard>();
     auto players = ui->setup_players();
@@ -73,21 +75,23 @@ void play_Diamond() {
 }
 
 void play_sus() {
-	auto ui = std::make_shared<SUSConsoleUI>();
-	auto board = std::make_shared<SUSBoard>();
-	auto players = ui->setup_players();
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
 
-	bgf::GameEngine<char> game(board, players, ui);
-	game.run();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
+
 void play_four() {
-	auto ui = std::make_shared<FourIARConsoleUI>();
-	auto board = std::make_shared<FourIARBoard>();
-	auto players = ui->setup_players();
+    auto ui = std::make_shared<FourIARConsoleUI>();
+    auto board = std::make_shared<FourIARBoard>();
+    auto players = ui->setup_players();
 
-	bgf::GameEngine<char> game(board, players, ui);
-	game.run();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
+
 void play_Infinity() {
     auto ui = std::make_shared<InfinityConsoleUI>();
     auto board = std::make_shared<InfinityBoard>();
@@ -96,22 +100,42 @@ void play_Infinity() {
     game.run();
 }
 
+void play_word_xo() {
+    auto ui = std::make_shared<Game4UI>();
+    auto board = std::make_shared<Game4Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_five_by_five_xo() {
+    auto ui = std::make_shared<Game3UI>();
+    auto board = std::make_shared<Game3Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
-                << "   FCAI Board Games Menu\n"
-                << "==============================\n"
-                <<"1. Classic X-O (3x3)\n"
-                <<"2. Numerical Tic-Tac-Toe \n"
-                <<"3. Memory X-O (3x3)\n"
-                <<"4. 4x4 Tic-Tac-Toe\n"
-                <<"5. Pyramid Tic-Tac-Toe\n"
-                <<"6. Misere Tic-Tac-Toe\n"
-                <<"7. Diamond Tic-Tac-Toe\n"
-				<<"8. SUS Tic Tac Toe\n"
-				<<"9. Four in a row X-O\n"
-                <<"0. Exit\n"
-                <<"Choose a game: ";
+                  << "   FCAI Board Games Menu\n"
+                  << "==============================\n"
+                  << "1. SUS Tic-Tac-Toe\n"
+                  << "2. Four-in-a-row\n"
+                  << "3. 5 x 5 Tic-Tac-Toe\n"
+                  << "4. Word Tic-Tac-Toe\n"
+                  << "5. Misere Tic-Tac-Toe\n"
+                  << "6. Diamond Tic-Tac-Toe\n"
+                  << "7. 4 x 4 Tic-Tac-Toe\n"
+                  << "8. Pyramid Tic-Tac-Toe\n"
+                  << "9. Numerical Tic-Tac-Toe\n"
+                  << "10. Infinity Tic-Tac-Toe\n"
+                  << "11. Memory Tic-Tac-Toe\n"
+                  << "0. Exit\n"
+                  << "Choose a game: ";
 
         int choice;
         if (!(std::cin >> choice)) {
@@ -124,33 +148,38 @@ int main() {
 
         switch (choice) {
             case 1:
-                play_xo();
+                play_sus();
                 break;
             case 2:
-                play_numerical();
+                play_four();
                 break;
             case 3:
-                play_memory_xo();
+                play_five_by_five_xo();
                 break;
             case 4:
-                play_four_by_four();
+                play_word_xo();
                 break;
             case 5:
+                play_Misere();
+                break;
+            case 6:
+                play_Diamond();
+                break;
+            case 7:
+                play_four_by_four();
+                break;
+            case 8:
                 play_pyramid();
                 break;
-            case 6: play_Misere();
+            case 9:
+                play_numerical();
                 break;
-            case 7: play_Diamond(); 
-                break;
-			case 8:
-				play_sus();
-				break;
-			case 9:
-				play_four();
-				break;
             case 10:
-				play_Infinity();
-				break;
+                play_Infinity();
+                break;
+            case 11:
+                play_memory_xo();
+                break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
                 break;
