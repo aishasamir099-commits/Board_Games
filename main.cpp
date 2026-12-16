@@ -8,6 +8,7 @@
 #include "6Diamond_Game.h"
 #include "SUS_Game.h"
 #include "Four_IAR.h"
+#include "Infinity_Game11.h"
 #include <iostream>
 
 void play_xo() {
@@ -86,6 +87,13 @@ void play_four() {
 	bgf::GameEngine<char> game(board, players, ui);
 	game.run();
 }
+void play_Infinity() {
+    auto ui = std::make_shared<InfinityConsoleUI>();
+    auto board = std::make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -138,6 +146,9 @@ int main() {
 				break;
 			case 9:
 				play_four();
+				break;
+            case 10:
+				play_Infinity();
 				break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
