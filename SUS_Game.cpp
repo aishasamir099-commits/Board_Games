@@ -113,7 +113,7 @@ SUSAI::SUSAI(std::string name, char symbol)
 }
 
 char SUSAI::opponent_symbol() const {
-	return (this->symbol == 'X') ? 'O' : 'X';
+	return (this->symbol == 's') ? 'u' : 's';
 }
 
 int SUSAI::minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const {
