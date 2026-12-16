@@ -11,4 +11,14 @@ add_executable(BoardGames
         Memory_XO_Game.h
         BoardGame_Framework.h
         Numerical_Game9.cpp
-        Numerical_Game9.h)
+        Numerical_Game9.h
+        FourByFour_Game7.cpp
+        FourByFour_Game7.h
+        Pyramid_Game8.cpp
+        Pyramid_Game8.h
+        Misere_Game.cpp
+        Misere_Game.h
+        6Diamond_Game.cpp
+        6Diamond_Game.h
+        Infinity_Game11.cpp
+        Infinity_Game11.h)
