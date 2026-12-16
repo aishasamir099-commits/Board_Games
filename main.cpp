@@ -6,7 +6,8 @@
 #include "Pyramid_Game8.h"
 #include "Misere_Game.h"
 #include "6Diamond_Game.h"
-#include "Infinity_Game11.h"
+#include "SUS_Game.h"
+#include "Four_IAR.h"
 #include <iostream>
 
 void play_xo() {
@@ -69,12 +70,21 @@ void play_Diamond() {
     game.run();
 }
 
-void play_Infinity() {
-    auto ui = std::make_shared<InfinityConsoleUI>();
-    auto board = std::make_shared<InfinityBoard>();
-    auto players = ui->setup_players();
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
+void play_sus() {
+	auto ui = std::make_shared<SUSConsoleUI>();
+	auto board = std::make_shared<SUSBoard>();
+	auto players = ui->setup_players();
+
+	bgf::GameEngine<char> game(board, players, ui);
+	game.run();
+}
+void play_four() {
+	auto ui = std::make_shared<FourIARConsoleUI>();
+	auto board = std::make_shared<FourIARBoard>();
+	auto players = ui->setup_players();
+
+	bgf::GameEngine<char> game(board, players, ui);
+	game.run();
 }
 
 int main() {
@@ -89,9 +99,10 @@ int main() {
                 <<"5. Pyramid Tic-Tac-Toe\n"
                 <<"6. Misere Tic-Tac-Toe\n"
                 <<"7. Diamond Tic-Tac-Toe\n"
-                <<"10. Infinity Tic-Tac-Toe\n"
-                << "0. Exit\n"
-                << "Choose a game: ";
+				<<"8. SUS Tic Tac Toe\n"
+				<<"9. Four in a row X-O\n"
+                <<"0. Exit\n"
+                <<"Choose a game: ";
 
         int choice;
         if (!(std::cin >> choice)) {
@@ -122,10 +133,12 @@ int main() {
                 break;
             case 7: play_Diamond(); 
                 break;
-
-            case 10: 
-            play_Infinity();
-            break;
+			case 8:
+				play_sus();
+				break;
+			case 9:
+				play_four();
+				break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
                 break;
