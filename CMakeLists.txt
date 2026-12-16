@@ -11,4 +11,9 @@ add_executable(BoardGames
         Memory_XO_Game.h
         BoardGame_Framework.h
         Numerical_Game9.cpp
-        Numerical_Game9.h)
+        Numerical_Game9.h
+		SUS_Game.h
+		SUS_Game.cpp 
+		Four_IAR.h
+		Four_IAR.cpp
+)
