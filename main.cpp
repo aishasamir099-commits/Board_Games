@@ -11,6 +11,7 @@
 #include "Infinity_Game11.h"
 #include <iostream>
 
+
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
     auto board = std::make_shared<XOBoard>();

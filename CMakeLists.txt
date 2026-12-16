@@ -3,6 +3,7 @@ project(BoardGames)
 
 set(CMAKE_CXX_STANDARD 20)
 
+
 add_executable(BoardGames
         main.cpp
         XO_Game.cpp
