@@ -3,6 +3,7 @@
 
 using namespace std;
 
+
 const char BLANK=' ';
 InfinityBoard::InfinityBoard():bgf::Board<char>(3, 3, BLANK){
 
