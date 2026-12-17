@@ -40,17 +40,21 @@ std::vector<std::vector<char>> MemoryXOBoard::get_display_matrix() const {
 
 // ==================== MemoryXOConsoleUI ====================
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> MemoryXOConsoleUI::setup_players() {
-    auto create_player = [this](const std::string& label, char symbol)
-        -> std::shared_ptr<bgf::Player<char>> {
+std::array<std::shared_ptr<bgf::Player<char> >, 2> MemoryXOConsoleUI::setup_players() {
+    auto create_player = [this](const std::string &label, char symbol)
+        -> std::shared_ptr<bgf::Player<char> > {
         std::string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
 
-        if (type == bgf::PlayerType::HUMAN) {
-            return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+        switch (type) {
+            case bgf::PlayerType::RANDOM:
+                return std::make_shared<bgf::RandomPlayer<char> >(name, symbol);
+            case bgf::PlayerType::AI:
+                return std::make_shared<XOMinimaxPlayer>(name, symbol);
+            case bgf::PlayerType::HUMAN:
+            default:
+                return std::make_shared<bgf::Player<char> >(name, symbol, bgf::PlayerType::HUMAN);
         }
-        
-        return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
     };
 
     return {
