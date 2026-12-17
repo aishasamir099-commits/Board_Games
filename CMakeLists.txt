@@ -31,6 +31,7 @@ add_executable(BoardGames
         FiveByFiveXO_Game3.cpp
         FiveByFiveXO_Game3.h
         WordMatching_Game4.cpp
-        WordMatching_Game4.h)
+        WordMatching_Game4.h
+        GUI_Menu.cpp)
 
 configure_file(${CMAKE_SOURCE_DIR}/dic.txt ${CMAKE_BINARY_DIR}/dic.txt COPYONLY)
