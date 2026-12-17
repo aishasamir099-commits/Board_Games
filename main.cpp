@@ -121,21 +121,22 @@ void play_five_by_five_xo() {
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
-                  << "   FCAI Board Games Menu\n"
-                  << "==============================\n"
-                  << "1. SUS Tic-Tac-Toe\n"
-                  << "2. Four-in-a-row\n"
-                  << "3. 5 x 5 Tic-Tac-Toe\n"
-                  << "4. Word Tic-Tac-Toe\n"
-                  << "5. Misere Tic-Tac-Toe\n"
-                  << "6. Diamond Tic-Tac-Toe\n"
-                  << "7. 4 x 4 Tic-Tac-Toe\n"
-                  << "8. Pyramid Tic-Tac-Toe\n"
-                  << "9. Numerical Tic-Tac-Toe\n"
-                  << "10. Infinity Tic-Tac-Toe\n"
-                  << "11. Memory Tic-Tac-Toe\n"
-                  << "0. Exit\n"
-                  << "Choose a game: ";
+                << "   FCAI Board Games Menu\n"
+                << "==============================\n"
+                << "1. Classic X-O (3x3)\n"
+                << "2. SUS Tic-Tac-Toe\n"
+                << "3. Four-in-a-row\n"
+                << "4. 5 x 5 Tic-Tac-Toe\n"
+                << "5. Word Tic-Tac-Toe\n"
+                << "6. Misere Tic-Tac-Toe\n"
+                << "7. Diamond Tic-Tac-Toe\n"
+                << "8. 4 x 4 Tic-Tac-Toe\n"
+                << "9. Pyramid Tic-Tac-Toe\n"
+                << "10. Numerical Tic-Tac-Toe\n"
+                << "11. Infinity Tic-Tac-Toe\n"
+                << "12. Memory Tic-Tac-Toe\n"
+                << "0. Exit\n"
+                << "Choose a game: ";
 
         int choice;
         if (!(std::cin >> choice)) {
@@ -148,36 +149,39 @@ int main() {
 
         switch (choice) {
             case 1:
-                play_sus();
+                play_xo();
                 break;
             case 2:
-                play_four();
+                play_sus();
                 break;
             case 3:
-                play_five_by_five_xo();
+                play_four();
                 break;
             case 4:
-                play_word_xo();
+                play_five_by_five_xo();
                 break;
             case 5:
-                play_Misere();
+                play_word_xo();
                 break;
             case 6:
-                play_Diamond();
+                play_Misere();
                 break;
             case 7:
-                play_four_by_four();
+                play_Diamond();
                 break;
             case 8:
-                play_pyramid();
+                play_four_by_four();
                 break;
             case 9:
-                play_numerical();
+                play_pyramid();
                 break;
             case 10:
-                play_Infinity();
+                play_numerical();
                 break;
             case 11:
+                play_Infinity();
+                break;
+            case 12:
                 play_memory_xo();
                 break;
             default:
