@@ -50,48 +50,52 @@ bool DiamondBoard::undo_move(const bgf::Move<char>& move) {
 
 bool DiamondBoard::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
-    
-    bool has_three = false;
-    bool has_four = false;
-
-    // (0,1), (1,0), (1,1),(1,-1)
     const int dr[4] = {0, 1, 1, 1};
     const int dc[4] = {1, 0, 1, -1};
 
-    // Checks all lines : 3 and 4
+    struct Line { int dir, r, c; };
+    std::vector<Line> threes, fours;
+
     for (int r = 0; r < 5; ++r) {
         for (int c = 0; c < 5; ++c) {
             if (board[r][c] != s) continue;
 
             for (int d = 0; d < 4; ++d) {
-                bool threeOK = true;  // Check length 3
+                // 3-line
+                bool ok3 = true;
                 for (int k = 1; k < 3; ++k) {
-                    int nr = r + dr[d] * k;
-                    int nc = c + dc[d] * k;
-                    if (!in_bounds(nr, nc) || board[nr][nc] != s) {
-                        threeOK = false;
-                        break;
-                    }
+                    int nr = r + dr[d] * k, nc = c + dc[d] * k;
+                    if (!in_bounds(nr, nc) || board[nr][nc] != s) { ok3 = false; break; }
                 }
-                if (threeOK) has_three = true;
+                if (ok3) threes.push_back({d, r, c});
 
-                
-                bool fourOK = true;  // Check length 4
+                // 4-line
+                bool ok4 = true;
                 for (int k = 1; k < 4; ++k) {
-                    int nr = r + dr[d] * k;
-                    int nc = c + dc[d] * k;
-                    if (!in_bounds(nr, nc) || board[nr][nc] != s) {
-                        fourOK = false;
-                        break;
-                    }
+                    int nr = r + dr[d] * k, nc = c + dc[d] * k;
+                    if (!in_bounds(nr, nc) || board[nr][nc] != s) { ok4 = false; break; }
                 }
-                if (fourOK) has_four = true;
+                if (ok4) fours.push_back({d, r, c});
             }
         }
     }
 
-    // Win condition: must have BOTH a 3-line and a 4-line simultaneously
-    return has_three && has_four;
+    for (const auto& t : threes) {
+        for (const auto& f : fours) {
+            if (t.dir == f.dir) continue; // diff directions
+
+            bool share = false;
+            for (int i = 0; i < 3 && !share; ++i) {
+                int tr = t.r + dr[t.dir] * i, tc = t.c + dc[t.dir] * i;
+                for (int j = 0; j < 4; ++j) {
+                    int fr = f.r + dr[f.dir] * j, fc = f.c + dc[f.dir] * j;
+                    if (tr == fr && tc == fc) { share = true; break; }
+                }
+            }
+            if (share) return true;
+        }
+    }
+    return false;
 }
 
 bool DiamondBoard::is_draw(const bgf::Player<char>& player) const {

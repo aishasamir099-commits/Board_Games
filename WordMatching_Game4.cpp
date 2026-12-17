@@ -63,7 +63,7 @@ static std::unordered_set<std::string> load_words(const std::string &path) {
 
 bool is_word(const std::string &word) {
     static const std::unordered_set<std::string> words = load_words("dic.txt");
-    return words.contains(word);
+    return words.find(word) != words.end(); 
 }
 
 bool Game4Board::is_win(const bgf::Player<char> &player) const {
