@@ -29,45 +29,61 @@ bool SUSBoard::update_board(const bgf::Move<char>& move) {
 	return true;
 }
 
-void SUSBoard::is_point(){
+void SUSBoard::is_point() {
 
 
 	for (int i = 0; i < 3; ++i) {
-		if (board[i][0] == 's' && board[i][1] == 'u' && board[i][2] == 's' && pointTakenRow[i] == 0){ //rows
+		if (board[i][0] == 's' && board[i][1] == 'u' && board[i][2] == 's' && pointTakenRow[i] == 0) { //rows
 			if (n_moves % 2 == 0) {
 				point2++;
+
+				pointTakenRow[i] = 1;
 			}
 			else {
 				point1++;
+
+				pointTakenRow[i] = 1;
 			}
-			pointTakenRow[i] = 1;
+
 		}
 		if (board[0][i] == 's' && board[1][i] == 'u' && board[2][i] == 's' && pointTakenCol[i] == 0) { //coloumns
 			if (n_moves % 2 == 0) {
 				point2++;
+
+				pointTakenCol[i] = 1;
 			}
 			else {
 				point1++;
+
+				pointTakenCol[i] = 1;
 			}
-			pointTakenCol[i] = 1;
+
 		}
-		if (board[0][0] == 's' && board[1][1] == 'u' && board[2][2] == 's' && pointTakenDia1 == 0){ //diagonal
+		if (board[0][0] == 's' && board[1][1] == 'u' && board[2][2] == 's' && pointTakenDia1 == 0) { //diagonal
 			if (n_moves % 2 == 0) {
 				point2++;
+
+				pointTakenDia1 = 1;
 			}
 			else {
 				point1++;
+
+				pointTakenDia1 = 1;
 			}
-			pointTakenDia1 = 1;
+
 		}
 		if (board[0][2] == 's' && board[1][1] == 'u' && board[2][0] == 's' && pointTakenDia2 == 0) { //diagonal
 			if (n_moves % 2 == 0) {
 				point2++;
+
+				pointTakenDia2 = 1;
 			}
 			else {
 				point1++;
+
+				pointTakenDia2 = 1;
 			}
-			pointTakenDia2 = 1;
+
 		}
 	}
 }
