@@ -21,12 +21,12 @@ Twelve board games written in C++ on top of one shared, templated framework. The
 
 ## Getting started
 
-You need a C++17 (or newer) compiler. Run these commands from the project folder.
+You need a C++20 compiler. Run these commands from the project folder.
 
 ### Console version
 
 ```bash
-g++ -std=c++17 -o BoardGames main.cpp XO_Game.cpp Memory_XO_Game.cpp SUS_Game.cpp Four_IAR.cpp FiveByFiveXO_Game3.cpp WordMatching_Game4.cpp Misere_Game.cpp 6Diamond_Game.cpp FourByFour_Game7.cpp Pyramid_Game8.cpp Numerical_Game9.cpp Infinity_Game11.cpp
+g++ -std=c++20 -o BoardGames main.cpp XO_Game.cpp Memory_XO_Game.cpp SUS_Game.cpp Four_IAR.cpp FiveByFiveXO_Game3.cpp WordMatching_Game4.cpp Misere_Game.cpp 6Diamond_Game.cpp FourByFour_Game7.cpp Pyramid_Game8.cpp Numerical_Game9.cpp Infinity_Game11.cpp
 ./BoardGames
 ```
 
@@ -35,7 +35,8 @@ The Word game reads `dic.txt` from the folder you run the program in.
 ### Windows GUI (MinGW)
 
 ```bash
-g++ -std=c++17 -o BoardGamesGUI GUI_Menu.cpp XO_Game.cpp Memory_XO_Game.cpp SUS_Game.cpp Four_IAR.cpp FiveByFiveXO_Game3.cpp WordMatching_Game4.cpp Misere_Game.cpp 6Diamond_Game.cpp FourByFour_Game7.cpp Pyramid_Game8.cpp Numerical_Game9.cpp Infinity_Game11.cpp -mwindows -lgdi32
+g++ -std=c++20 GUI_Menu.cpp XO_Game.cpp Numerical_Game9.cpp Memory_XO_Game.cpp Misere_Game.cpp 6Diamond_Game.cpp Pyramid_Game8.cpp FourByFour_Game7.cpp SUS_Game.cpp Four_IAR.cpp Infinity_Game11.cpp FiveByFiveXO_Game3.cpp WordMatching_Game4.cpp -o gui_final -mwindows
+./gui_final.exe
 ```
 
 ## How to play (console)
