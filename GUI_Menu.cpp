@@ -104,7 +104,7 @@ void ClearScreen(HWND hwnd) {
 
 bool IsFirstPlayerTurn() {
     if (g_game == 2) return g_intGame->get_current_player().get_symbol() == 1;
-    if (g_game == 8) return g_charGame->get_current_player().get_symbol() == 'S';
+    if (g_game == 8) return g_charGame->get_current_player().get_symbol() == 's';
     return g_charGame->get_current_player().get_symbol() == 'X';
 }
 
@@ -178,7 +178,7 @@ LRESULT CALLBACK PopupProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         HGDIOBJ old = SelectObject(dc, g_titleFont);
         SetTextColor(dc, TEXT);
         RECT title = { 20, 34, rc.right - 20, 90 };
-        DrawTextA(dc, "Game Over", -1, &title, DT_CENTER | DT_SINGLELINE);
+        DrawTextA(dc, "Game Finished", -1, &title, DT_CENTER | DT_SINGLELINE);
         SelectObject(dc, g_uiFont);
         SetTextColor(dc, TEAL);
         RECT body = { 30, 108, rc.right - 30, 170 };
@@ -307,8 +307,8 @@ std::shared_ptr<bgf::Player<int>> MakeNumberPlayer(int type, int n) {
 
 template <class BoardType>
 void MakeCharGame() {
-    char p1sym = (g_game == 8) ? 'S' : 'X';
-    char p2sym = (g_game == 8) ? 'U' : 'O';
+    char p1sym = (g_game == 8) ? 's' : 'X';
+    char p2sym = (g_game == 8) ? 'u' : 'O';
     auto p1 = MakePlayer(g_p1Type, p1sym);
     auto p2 = MakePlayer(g_p2Type, p2sym);
     g_charGame = std::make_unique<bgf::GameEngine<char>>(
@@ -392,7 +392,7 @@ void DrawButton(const DRAWITEMSTRUCT* dis) {
     if (id == 400) fill = ACCENT;
     if (id == 200 + g_p1Type - 1 || id == 300 + g_p2Type - 1) fill = ACCENT;
     if (id >= 500 && id <= 541) {
-        bool first = text[0] == 'X' || text[0] == 'S'
+        bool first = text[0] == 'X' || text[0] == 's'
                   || (g_game == 2 && (text[0] - '0') % 2 == 1);
         ink = first ? CORAL : TEAL;
         if (g_game == 12 && text[0] >= 'A' && text[0] <= 'Z') ink = TEXT;

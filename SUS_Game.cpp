@@ -29,9 +29,7 @@ bool SUSBoard::update_board(const bgf::Move<char>& move) {
 	return true;
 }
 
-void SUSBoard::is_point() {
-
-
+void SUSBoard::is_point(){
 	for (int i = 0; i < 3; ++i) {
 		if (board[i][0] == 's' && board[i][1] == 'u' && board[i][2] == 's' && pointTakenRow[i] == 0) { //rows
 			if (n_moves % 2 == 0) {
